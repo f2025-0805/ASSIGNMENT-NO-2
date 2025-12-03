@@ -1,0 +1,93 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    int rows, cols;
+    cout << "=== Movie Theater Booking System ===\n";
+    cout << "Enter number of rows: ";
+    cin >> rows;
+    cout << "Enter number of seats per row: ";
+    cin >> cols;
+    cout << endl;
+    
+    int totalSeats = rows * cols;
+    char* seats = new char[totalSeats];
+    
+    for(int i = 0; i < totalSeats; i++) {
+        seats[i] = 'F';
+    }
+    
+    int choice;
+    do {
+        cout << "\n=== MAIN MENU ===\n";
+        cout << "1. Show seat layout\n";
+        cout << "2. Reserve a seat\n";
+        cout << "3. Exit\n";
+        cout << "Enter your choice (1-3): ";
+        cin >> choice;
+        
+        if(choice == 1) {
+            cout << "\n=== CURRENT SEAT STATUS ===\n";
+            cout << "(row-seat Status)\n";
+            cout << "--------------------------\n";
+            
+            for(int r = 0; r < rows; r++) {
+                for(int s = 0; s < cols; s++) {
+                    int position = r * cols + s;
+                    cout << "(" << (r+1) << "-" << (s+1) << " " << seats[position] << ") ";
+                }
+                cout << endl;
+            }
+            int reservedCount = 0;
+            for(int i = 0; i < totalSeats; i++) {
+                if(seats[i] == 'R') {
+                    reservedCount++;
+                }
+            }
+            cout << "\n=== SUMMARY ===\n";
+            cout << "Total seats: " << totalSeats << endl;
+            cout << "Reserved: " << reservedCount << endl;
+            cout << "Available: " << totalSeats - reservedCount << endl;
+        }
+        else if(choice == 2) {
+            // Reserve a seat
+            int rowNum, seatNum;
+            
+            cout << "\n=== RESERVE A SEAT ===\n";
+            cout << "Enter row number (1 to " << rows << "): ";
+            cin >> rowNum;
+            cout << "Enter seat number (1 to " << cols << "): ";
+            cin >> seatNum;
+
+            if(rowNum < 1 || rowNum > rows || seatNum < 1 || seatNum > cols) {
+                cout << "ERROR: This seat doesn't exist!\n";
+            }
+            else {
+                int position = (rowNum - 1) * cols + (seatNum - 1);
+                
+            
+                if(seats[position] == 'R') {
+                    cout << "Sorry! Seat " << rowNum << "-" << seatNum 
+                         << " is already reserved.\n";
+                }
+                else {
+
+                    seats[position] = 'R';
+                    cout << "Success! Seat " << rowNum << "-" << seatNum 
+                         << " is now reserved.\n";
+                }
+            }
+        }
+        else if(choice == 3) {
+            cout << "\nThank you for using our booking system!\n";
+        }
+        else {
+            cout << "Invalid choice! Please enter 1, 2, or 3.\n";
+        }
+        
+    } while(choice != 3); 
+
+    delete[] seats;
+    
+    return 0;
+}
