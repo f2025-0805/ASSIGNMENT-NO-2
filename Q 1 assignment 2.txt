@@ -1,0 +1,71 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    int R, C;
+    
+    cout << "=== MOVIE THEATER ===\n";
+    cout << "Enter rows: ";
+    cin >> R;
+    cout << "Enter seats per row: ";
+    cin >> C;
+    
+
+    char seats[R][C];  
+                     
+    
+    for(int row = 0; row < R; row++) {
+        for(int col = 0; col < C; col++) {
+            seats[row][col] = 'F';
+        }
+    }
+    
+    cout << "\nInitial Layout:\n";
+    for(int row = 0; row < R; row++) {
+        for(int col = 0; col < C; col++) {
+            cout << "(" << (row+1) << "-" << (col+1) << ") ";
+        }
+        cout << endl;
+    }
+    int option;
+    do {
+        cout << "\n1. View seats  2. Book seat  3. Exit\n";
+        cout << "Choice: ";
+        cin >> option;
+        
+        if(option == 1) {
+            cout << "\nSeat Status (F=Free, R=Reserved):\n";
+            for(int row = 0; row < R; row++) {
+                for(int col = 0; col < C; col++) {
+                    cout << "(" << (row+1) << "-" << (col+1) << " " << seats[row][col] << ") ";
+                }
+                cout << endl;
+            }
+        }
+        else if(option == 2) {
+            int r, s;
+            cout << "\nBook which seat?\n";
+            cout << "Row (1-" << R << "): ";
+            cin >> r;
+            cout << "Seat (1-" << C << "): ";
+            cin >> s;
+            
+            if(r >= 1 && r <= R && s >= 1 && s <= C) {
+                if(seats[r-1][s-1] == 'F') {
+                    seats[r-1][s-1] = 'R';
+                    cout << "Booked seat (" << r << "-" << s << ")\n";
+                }
+                else {
+                    cout << "Seat already taken!\n";
+                }
+            }
+            else {
+                cout << "Invalid seat!\n";
+            }
+        }
+        
+    } while(option != 3);
+    
+    cout << "Goodbye!\n";
+    return 0;
+}
